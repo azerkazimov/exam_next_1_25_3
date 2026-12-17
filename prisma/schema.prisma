@@ -1,0 +1,22 @@
+// Клиент после `npx prisma generate` появляется в app/generated/prisma.
+// В коде его берут из lib/prisma.ts: import { prisma } from "@/lib/prisma"
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+// MongoDB. Строка подключения лежит в .env под именем DATABASE_URL.
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// Модель пишут здесь. Пока её нет: ученик добавляет сам.
+// Пример места, не раскомментировать как готовую модель:
+// model Product {
+//   id          String   @id @default(auto()) @map("_id") @db.ObjectId
+//   name        String
+//   price       Float
+//   description String
+// }
